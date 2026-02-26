@@ -1,0 +1,133 @@
+/* === GOGI STYLE ORDER ITEM === */
+.order-item {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px;
+  border-bottom: 1px solid #e8e8e8;
+  background: #fff;
+  transition: background 0.2s;
+}
+
+.order-item:hover {
+  background: #fafafa;
+}
+
+/* HÀNG 1: TÊN MÓN + SỐ LƯỢNG + XÓA */
+.order-item-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.item-name {
+  font-weight: 600;
+  font-size: 15px;
+  color: #333;
+  flex: 1;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.item-notes {
+  font-size: 13px;
+  color: #888;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.item-remove {
+  font-size: 13px;
+  color: #dc3545;
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.item-remove:hover {
+  text-decoration: underline;
+}
+
+/* HÀNG 2: CONTROLS + GIÁ + STATUS */
+.order-item-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* NÚT +/- QUANTITY (GOGI STYLE) */
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f5f5f5;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.quantity-control button {
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  border: none;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s;
+}
+
+.quantity-control button:hover {
+  background: #e8e8e8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.quantity-control button:active {
+  transform: scale(0.95);
+}
+
+.quantity-control span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  color: #333;
+}
+
+/* GIÁ */
+.item-price {
+  font-weight: 700;
+  font-size: 15px;
+  color: #333;
+  min-width: 95px;
+  text-align: right;
+}
+
+/* HÀNG 3: CHECKBOX "ĐÃ RA MÓN" */
+.order-item > div:last-child {
+  margin-top: 8px;
+}
+
+.order-item label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.order-item label input[type="checkbox"] {
+  margin-right: 6px;
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.order-item label input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}

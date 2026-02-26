@@ -1,0 +1,434 @@
+// ============================================
+// Beautiful Admin Login Page SCSS
+// ============================================
+
+// Variables
+$primary-color: #6366f1;
+$secondary-color: #8b5cf6;
+$accent-color: #ec4899;
+$dark-color: #1e293b;
+$light-color: #f8fafc;
+$white: #ffffff;
+$error-color: #ef4444;
+$success-color: #10b981;
+
+// Animations
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba($primary-color, 0.3),
+      0 0 40px rgba($secondary-color, 0.2), 0 10px 30px rgba($dark-color, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba($primary-color, 0.5),
+      0 0 60px rgba($secondary-color, 0.3), 0 15px 40px rgba($dark-color, 0.15);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+// Main Login Page
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+
+  // Animated gradient background
+  background: linear-gradient(
+    -45deg,
+    $primary-color,
+    $secondary-color,
+    $accent-color,
+    #6366f1
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+
+  // Decorative elements
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: float 8s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  &::before {
+    width: 500px;
+    height: 500px;
+    background: rgba($white, 0.1);
+    top: -250px;
+    right: -250px;
+    animation-delay: 0s;
+  }
+
+  &::after {
+    width: 400px;
+    height: 400px;
+    background: rgba($accent-color, 0.15);
+    bottom: -200px;
+    left: -200px;
+    animation-delay: 2s;
+  }
+
+  // Floating particles
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba($white, 0.5);
+    border-radius: 50%;
+
+    @for $i from 1 through 15 {
+      &:nth-child(#{$i}) {
+        left: random(100) * 1%;
+        top: random(100) * 1%;
+        animation: float (5 + random(10)) + s ease-in-out infinite;
+        animation-delay: random(5) + s;
+      }
+    }
+  }
+}
+
+// Login Card
+.login-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 440px;
+  background: rgba($white, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 50px 40px;
+  box-shadow: 0 20px 60px rgba($dark-color, 0.2), 0 0 0 1px rgba($white, 0.3);
+  animation: fadeInUp 0.6s ease-out;
+
+  // Shimmer effect on hover
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba($white, 0.3),
+      transparent
+    );
+    transition: left 0.5s;
+  }
+
+  &:hover::before {
+    left: 100%;
+  }
+
+  // Glow effect on hover
+  &:hover {
+    animation: pulseGlow 2s ease-in-out infinite;
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+  }
+
+  // Title
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+
+    &::after {
+      content: "🔐";
+      display: block;
+      font-size: 48px;
+      margin-bottom: 20px;
+      filter: drop-shadow(0 4px 8px rgba($primary-color, 0.3));
+      animation: float 3s ease-in-out infinite;
+    }
+  }
+
+  // Form
+  form {
+    margin-top: 30px;
+  }
+
+  // Form Group
+  .form-group {
+    margin-bottom: 25px;
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: $dark-color;
+      margin-bottom: 8px;
+      transition: all 0.3s ease;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 15px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      background: $light-color;
+      color: $dark-color;
+      transition: all 0.3s ease;
+      outline: none;
+
+      &::placeholder {
+        color: #94a3b8;
+      }
+
+      &:focus {
+        border-color: $primary-color;
+        background: $white;
+        box-shadow: 0 0 0 4px rgba($primary-color, 0.1),
+          0 4px 12px rgba($primary-color, 0.15);
+        transform: translateY(-2px);
+
+        & + label {
+          color: $primary-color;
+        }
+      }
+
+      &:hover {
+        border-color: #cbd5e1;
+        background: $white;
+      }
+    }
+  }
+
+  // Submit Button
+  button[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    color: $white;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba($primary-color, 0.3);
+    transition: all 0.3s ease;
+
+    // Ripple effect
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba($white, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba($primary-color, 0.4);
+
+      &::before {
+        width: 300px;
+        height: 300px;
+      }
+    }
+
+    &:active {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba($primary-color, 0.3);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+  }
+
+  // Footer text
+  .footer-text {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 13px;
+    color: #64748b;
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: linear-gradient(
+        135deg,
+        rgba($primary-color, 0.1),
+        rgba($secondary-color, 0.1)
+      );
+      border-radius: 20px;
+      font-weight: 600;
+      color: $primary-color;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .login-card {
+    padding: 40px 30px;
+    max-width: 380px;
+
+    h1 {
+      font-size: 28px;
+
+      &::after {
+        font-size: 40px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 15px;
+  }
+
+  .login-card {
+    padding: 35px 25px;
+    border-radius: 20px;
+
+    h1 {
+      font-size: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+
+      input {
+        padding: 12px 16px;
+        font-size: 14px;
+      }
+    }
+
+    button[type="submit"] {
+      padding: 14px;
+      font-size: 15px;
+    }
+  }
+}
+
+// Accessibility
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// Dark mode support (optional)
+@media (prefers-color-scheme: dark) {
+  .login-card {
+    background: rgba($dark-color, 0.9);
+
+    h1 {
+      background: linear-gradient(
+        135deg,
+        lighten($primary-color, 10%),
+        lighten($secondary-color, 10%)
+      );
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .form-group {
+      label {
+        color: $light-color;
+      }
+
+      input {
+        background: rgba($white, 0.05);
+        border-color: rgba($white, 0.1);
+        color: $light-color;
+
+        &::placeholder {
+          color: rgba($white, 0.4);
+        }
+
+        &:focus {
+          background: rgba($white, 0.1);
+        }
+      }
+    }
+  }
+}

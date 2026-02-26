@@ -1,0 +1,22 @@
+.datatableTitle {
+  width: 100%;
+  font-size: 24px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .link {
+    color: #169413;
+    cursor: pointer;
+    align-items: center;
+    display: flex;
+    gap: 5px;
+    font-size: 20px;
+    border: 1px solid #169413;
+    padding: 5px;
+    border-radius: 5px;
+  }
+}

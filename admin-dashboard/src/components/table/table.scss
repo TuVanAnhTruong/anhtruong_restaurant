@@ -1,0 +1,70 @@
+.table {
+  .cellWrapper {
+    display: flex;
+    align-items: center;
+    .cellImg {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 10px;
+    }
+  }
+  .status {
+    padding: 5px;
+    border-radius: 5px;
+    &.Approved {
+      background-color: #e5faf2;
+      color: #3bb077;
+    }
+    &.Pending {
+      background-color: #fff0f1;
+      color: #d95087;
+    }
+    // &.Declined {
+    //   background-color: #ebf1fe;
+    //   color: #2a7ade;
+    // }
+  }
+  // .editButton {
+  //   padding: 5px 10px;
+  //   background-color: #1976d2;
+  //   color: white;
+  //   border-radius: 5px;
+  //   margin-right: 10px;
+  //   text-decoration: none;
+  //   font-size: 14px;
+  // }
+
+  // .deleteButton {
+  //   padding: 5px 10px;
+  //   background-color: crimson;
+  //   color: white;
+  //   border-radius: 5px;
+  //   border: none;
+  //   cursor: pointer;
+  //   font-size: 14px;
+  // }
+}
+.datatableTitle {
+  width: 100%;
+  font-size: 24px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .link {
+    color: #169413;
+    cursor: pointer;
+    align-items: center;
+    display: flex;
+    gap: 5px;
+    font-size: 20px;
+    border: 1px solid #169413;
+    padding: 5px;
+    border-radius: 5px;
+  }
+}

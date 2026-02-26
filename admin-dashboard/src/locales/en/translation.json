@@ -1,0 +1,19 @@
+{
+  "main": "MAIN",
+  "dashboard": "Dashboard",
+  "lists": "LISTS",
+  "users": "Users",
+  "products": "Products",
+  "orders": "Orders",
+  "delivery": "Delivery",
+  "useful": "USEFUL",
+  "stats": "Stats",
+  "notifications": "Notifications",
+  "service": "SERVICE",
+  "systemHealth": "System Health",
+  "logs": "Logs",
+  "settings": "Settings",
+  "user": "USER",
+  "profile": "Profile",
+  "logout": "Logout"
+}

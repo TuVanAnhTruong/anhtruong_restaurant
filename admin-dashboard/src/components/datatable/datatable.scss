@@ -1,0 +1,78 @@
+.datatable {
+  height: 600px;
+  padding: 20px;
+
+  .datatableTitle {
+    width: 100%;
+    font-size: 24px;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .link {
+      color: #169413;
+      cursor: pointer;
+      align-items: center;
+      display: flex;
+      gap: 5px;
+      font-size: 20px;
+      border: 1px solid #169413;
+      padding: 5px;
+      border-radius: 5px;
+    }
+  }
+
+  .cellWithImg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    .cellImg {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-right: 20px;
+    }
+  }
+  .cellWithStatus {
+    padding: 5px;
+    border-radius: 5px;
+    text-align: center;
+    &.active {
+      background-color: #e5faf2;
+      color: #3bb077;
+    }
+    &.passive {
+      background-color: #fff0f1;
+      color: #d95087;
+    }
+    &.pending {
+      background-color: #fffadf;
+      color: #d3ad00;
+    }
+  }
+  .cellAction {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    .viewButton {
+      padding: 5px 10px;
+      border-radius: 5px;
+      background-color: #3bb077;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+    .deleteButton {
+      padding: 5px 10px;
+      border-radius: 5px;
+      background-color: #ff2a2a;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+  }
+}

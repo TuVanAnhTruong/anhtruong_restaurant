@@ -1,0 +1,159 @@
+/* Kitchen History Styles */
+.kitchen-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.kitchen-container h2 {
+  background: linear-gradient(90deg, #ff6b35 0%, #f7931e 100%);
+  padding: 20px 30px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 20px rgba(255, 107, 53, 0.3);
+  color: white;
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 0;
+}
+
+.kitchen-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.kitchen-card {
+  background: linear-gradient(145deg, #2a2a2a 0%, #1f1f1f 100%);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  border: 1px solid #3a3a3a;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.kitchen-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+}
+
+.kitchen-card.history {
+  opacity: 1;
+  display: block;
+}
+
+.kitchen-card h4 {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  padding-right: 120px;
+  line-height: 1.4;
+}
+
+.kitchen-card p {
+  margin: 0;
+}
+
+/* Status Badge */
+.kitchen-card .status {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status.done {
+  background: #4caf50;
+}
+
+.status.served {
+  background: #ff9800;
+}
+
+/* Info Grid Layout */
+.kitchen-card > div:last-of-type {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+/* Info Box Styles */
+.kitchen-card p:nth-of-type(1) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ff6b35;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+.kitchen-card p:nth-of-type(1)::before {
+  content: "🍽️";
+  font-size: 16px;
+}
+
+.kitchen-card p:nth-of-type(2) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #2196f3;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+}
+
+.kitchen-card p:nth-of-type(2)::before {
+  content: "🔢";
+  font-size: 16px;
+}
+
+.kitchen-card small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ff4081;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+  margin-top: 12px;
+}
+
+.kitchen-card small::before {
+  content: "⏰";
+  font-size: 16px;
+}
+
+/* Decorative Line */
+.kitchen-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #ff6b35, transparent);
+  border-radius: 2px;
+}

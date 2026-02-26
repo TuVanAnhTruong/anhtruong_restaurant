@@ -1,0 +1,96 @@
+/* ====== PRINT POS ====== */
+@media print {
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .bill,
+  .bill * {
+    visibility: visible;
+  }
+
+  .bill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    padding: 8mm;
+    font-size: 12px;
+    font-family: monospace;
+    background: white;
+  }
+
+  button {
+    display: none !important;
+  }
+}
+
+/* ====== MÀN HÌNH ====== */
+.bill {
+  width: 80mm;
+  background: #fff;
+  padding: 10px;
+  font-family: monospace;
+}
+
+.bill h2 {
+  text-align: center;
+  margin: 0;
+}
+
+.bill p {
+  margin: 2px 0;
+}
+
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0;
+}
+
+.bill-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.thanks {
+  text-align: center;
+  margin-top: 10px;
+}
+.bill-qr {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.qr-text {
+  font-size: 10px;
+  margin-top: 4px;
+}
+.print-button {
+  margin-top: 10px;
+  width: 100%;
+  padding: 8px;
+  font-size: 14px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+.print-button:hover {
+  background-color: #45a049;
+}
+.print-button:active {
+  background-color: #3e8e41;
+}

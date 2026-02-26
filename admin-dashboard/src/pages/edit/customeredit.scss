@@ -1,0 +1,124 @@
+.new {
+  display: flex;
+  width: 100%;
+
+  .newContainer {
+    flex: 6;
+
+    .content-wrapper {
+      padding: 20px;
+
+      .top {
+        margin-bottom: 20px;
+
+        h1 {
+          font-size: 24px;
+          font-weight: 600;
+        }
+      }
+
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+      }
+
+      .bottom {
+        display: flex;
+        justify-content: center;
+
+        .form-container {
+          width: 60%;
+          background: #fff;
+          padding: 25px;
+          border-radius: 12px;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+          form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            .formInput {
+              display: flex;
+              flex-direction: column;
+
+              label {
+                font-size: 14px;
+                font-weight: 500;
+                margin-bottom: 5px;
+                color: #333;
+
+                .required {
+                  color: red;
+                }
+              }
+
+              input,
+              select,
+              textarea {
+                padding: 10px 14px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                font-size: 14px;
+                outline: none;
+                transition: 0.2s;
+
+                &:focus {
+                  border-color: #1976d2;
+                  box-shadow: 0 0 3px rgba(25, 118, 210, 0.4);
+                }
+              }
+
+              textarea {
+                resize: vertical;
+              }
+            }
+
+            .button-group {
+              margin-top: 10px;
+              display: flex;
+              justify-content: flex-end;
+              gap: 10px;
+
+              .btn-cancel {
+                padding: 10px 18px;
+                background: #ccc;
+                color: #333;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: 0.2s;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+
+                &:hover {
+                  background: #b1b1b1;
+                }
+              }
+
+              .btn-submit {
+                padding: 10px 18px;
+                background: #1976d2;
+                color: #fff;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+                transition: 0.2s;
+                display: flex;
+                align-items: center;
+                gap: 6px;
+
+                &:hover {
+                  background: #145ea8;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

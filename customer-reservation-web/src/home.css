@@ -1,0 +1,262 @@
+/* Home Page Styles */
+.home {
+  min-height: 100vh;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 5%;
+  background: linear-gradient(135deg, #8b0000 0%, #dc143c 100%);
+  color: white;
+  gap: 60px;
+  min-height: 600px;
+}
+
+.hero-left {
+  flex: 1;
+  max-width: 600px;
+  animation: fadeInLeft 0.8s ease-out;
+}
+
+.hero-left h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  line-height: 1.2;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-left p {
+  font-size: 1.3rem;
+  margin-bottom: 40px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 16px 40px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  display: inline-block;
+  background: white;
+  color: #dc143c;
+  border: 2px solid white;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+  background: #f8f8f8;
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: #dc143c;
+}
+
+.hero-right {
+  flex: 1;
+  max-width: 550px;
+  animation: fadeInRight 0.8s ease-out;
+}
+
+.hero-right img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  transition: transform 0.4s ease;
+}
+
+.hero-right img:hover {
+  transform: scale(1.05) rotate(2deg);
+}
+
+/* Menu Section */
+.container.my-5 {
+  padding: 80px 5% 100px;
+}
+
+.container h2 {
+  font-size: 2.8rem;
+  color: #8b0000;
+  margin-bottom: 60px;
+  position: relative;
+  display: inline-block;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.container h2::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(90deg, #dc143c, #ff6b6b);
+  border-radius: 2px;
+}
+
+/* Menu Cards */
+.menu-card {
+  border: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  background: white;
+  cursor: pointer;
+}
+
+.menu-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 15px 40px rgba(220, 20, 60, 0.25) !important;
+}
+
+.menu-card .card-img-top {
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.menu-card:hover .card-img-top {
+  transform: scale(1.15);
+}
+
+.menu-card .card-body {
+  padding: 24px;
+  background: white;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-card .card-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #8b0000;
+  margin-bottom: 12px;
+  transition: color 0.3s ease;
+}
+
+.menu-card:hover .card-title {
+  color: #dc143c;
+}
+
+.menu-card .card-text {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Animations */
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .hero {
+    flex-direction: column;
+    padding: 60px 5%;
+    text-align: center;
+  }
+
+  .hero-left {
+    max-width: 100%;
+  }
+
+  .hero-left h1 {
+    font-size: 2.8rem;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+
+  .hero-right {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-left h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-left p {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+  }
+
+  .container h2 {
+    font-size: 2.2rem;
+  }
+
+  .menu-card .card-img-top {
+    height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero {
+    padding: 40px 5%;
+  }
+
+  .hero-left h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .container h2 {
+    font-size: 1.8rem;
+  }
+}

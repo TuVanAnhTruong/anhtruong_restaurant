@@ -1,0 +1,26 @@
+.item {
+  position: relative;
+
+  .icon {
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  .counter {
+    width: 16px;
+    height: 16px;
+    background-color: red;
+    border-radius: 50%;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: absolute;
+    top: -5px;
+    right: -5px;
+  }
+}

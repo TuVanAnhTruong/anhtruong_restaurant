@@ -1,0 +1,19 @@
+{
+  "main": "CHÍNH",
+  "dashboard": "Bảng điều khiển",
+  "lists": "DANH SÁCH",
+  "users": "Người dùng",
+  "products": "Sản phẩm",
+  "orders": "Đơn hàng",
+  "delivery": "Giao hàng",
+  "useful": "HỮU ÍCH",
+  "stats": "Thống kê",
+  "notifications": "Thông báo",
+  "service": "DỊCH VỤ",
+  "systemHealth": "Sức khỏe hệ thống",
+  "logs": "Nhật ký",
+  "settings": "Cài đặt",
+  "user": "NGƯỜI DÙNG",
+  "profile": "Hồ sơ",
+  "logout": "Đăng xuất"
+}
